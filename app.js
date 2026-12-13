@@ -121,7 +121,7 @@
     const sw = document.getElementById("switch"); if (sw) sw.onclick = () => renderAuth(signup ? "login" : "signup", document.getElementById("email").value);
     const fg = document.getElementById("forgot"); if (fg) fg.onclick = () => renderReset(document.getElementById("email").value.trim());
     f.onsubmit = (ev) => { ev.preventDefault(); run(document.getElementById("go"), async () => {
-      if (code) { must(await db.auth.verifyOTP({ email, token: document.getElementById("code").value.trim(), type: "signup" })); return; }
+      if (code) { must(await db.auth.verifyOtp({ email, token: document.getElementById("code").value.trim(), type: "signup" })); return; }
       const em = document.getElementById("email").value.trim().toLowerCase(), pw = document.getElementById("pw").value;
       if (!/^\S+@\S+\.\S+$/.test(em) || pw.length < 6) throw new Error("Enter a valid email and a password of 6+ characters.");
       if (signup) { const d = must(await db.auth.signUp({ email: em, password: pw })); if (!d.session) renderAuth("code", em); return; }
@@ -142,7 +142,7 @@
     document.getElementById("rs").onsubmit = (ev) => { ev.preventDefault(); run(document.getElementById("go"), async () => {
       if (!sent) { const em = document.getElementById("email").value.trim().toLowerCase(); must(await db.auth.resetPasswordForEmail(em)); renderReset(em, true); return; }
       const pw = document.getElementById("pw").value; if (pw.length < 6) throw new Error("Password must be 6+ characters.");
-      must(await db.auth.verifyOTP({ email, token: document.getElementById("code").value.trim(), type: "recovery" }));
+      must(await db.auth.verifyOtp({ email, token: document.getElementById("code").value.trim(), type: "recovery" }));
       must(await db.auth.updateUser({ password: pw })); toast("Password changed");
     }); };
   }
